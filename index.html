@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="RAW Publications is an independent academic publishing initiative supporting ethical, open scholarly communication across disciplines.">
+<title>RAW Publications</title>
+<style>
+:root{--navy:#082b55;--navy2:#0d3c70;--gold:#c79b3b;--ink:#17263a;--muted:#637286;--paper:#f5f7fa;--white:#fff;--line:#dfe6ee;--green:#16734a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.6;background:#fff}
+a{color:inherit;text-decoration:none}.container{width:min(1160px,92%);margin:auto}
+.topbar{background:#061f3e;color:#dbe7f5;font-size:.83rem;padding:8px 0}.topbar .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 3px 18px #09294b12}
+.navwrap{display:flex;align-items:center;justify-content:space-between;min-height:86px;gap:24px}
+.brand{display:flex;align-items:center;gap:13px;min-width:250px}.brandmark{width:58px;height:58px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--navy);font-size:27px;background:linear-gradient(145deg,#fff,#edf3fa)}
+.brandname{font:700 1.65rem Georgia,serif;color:var(--navy);letter-spacing:.2px}.brandtag{font-size:.7rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
+nav{display:flex;align-items:center;gap:22px;font-size:.92rem;font-weight:600;color:#263b55}nav a:hover{color:#a8791e}
+.menu{display:none;background:var(--navy);color:white;border:0;padding:10px 13px;border-radius:7px;font-size:1rem}
+.hero{background:radial-gradient(circle at 82% 25%,#1c5a91 0,#0c3b6c 34%,#08264b 72%);color:white;overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;width:460px;height:460px;border:1px solid #ffffff25;border-radius:50%;right:4%;top:-125px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:36px;padding:82px 0 88px}
+.eyebrow{color:#f0c96f;text-transform:uppercase;letter-spacing:2.3px;font-size:.78rem;font-weight:700}
+h1{font:700 clamp(2.5rem,5vw,4.6rem)/1.08 Georgia,serif;margin:15px 0 17px;max-width:720px}
+.hero p{font-size:1.13rem;color:#e0eaf5;max-width:660px;margin:0 0 27px}
+.hero-art{min-height:300px;display:grid;place-items:center;position:relative}
+.globe{width:min(300px,75vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 28%,#b8d8ed 0,#5a9bc7 18%,#1c5b91 48%,#082c55 73%);border:1px solid #b9d9ee88;box-shadow:inset -28px -24px 55px #001b3caa,0 20px 60px #0005;display:grid;place-items:center;color:#fff;font-size:6rem}
+.book{position:absolute;bottom:0;width:90%;height:45px;background:linear-gradient(#fff,#d7e2ed);border-radius:4px 4px 18px 18px;transform:perspective(250px) rotateX(10deg);box-shadow:0 15px 25px #0005}
+.btn{display:inline-block;background:var(--gold);color:#102b4a;padding:12px 21px;border-radius:5px;font-weight:700;border:1px solid var(--gold);transition:.2s}.btn:hover{background:#e0b95f;transform:translateY(-1px)}
+.btn-outline{background:transparent;color:white;border-color:#ffffff80;margin-left:8px}
+section{padding:70px 0}.section-head{text-align:center;max-width:720px;margin:0 auto 35px}.section-head .eyebrow{color:#a8791e}.section-head h2{font:700 clamp(1.8rem,3vw,2.55rem) Georgia,serif;color:var(--navy);margin:7px 0 10px}.section-head p{color:var(--muted);margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:white;box-shadow:0 8px 24px #102b4a0a;display:flex;flex-direction:column}
+.card-top{height:9px;background:var(--navy2)}.card:nth-child(2) .card-top{background:#277b68}.card:nth-child(3) .card-top{background:#8a5b9f}
+.card-body{padding:24px;display:flex;flex-direction:column;flex:1}.journal-code{font-size:.75rem;font-weight:700;color:#a8791e;letter-spacing:1.2px}.card h3{font:700 1.25rem/1.3 Georgia,serif;color:var(--navy);margin:9px 0}.card p{font-size:.93rem;color:var(--muted);margin:0 0 16px}.tags{font-size:.82rem;color:#465a70;margin:0 0 20px}.card .textlink{margin-top:auto;color:var(--navy2);font-weight:700;font-size:.9rem}
+.soft{background:var(--paper)}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.feature{padding:22px;border-left:3px solid var(--gold);background:#fff;border-radius:0 9px 9px 0}.feature h3{margin:0 0 7px;color:var(--navy);font:700 1.15rem Georgia,serif}.feature p{margin:0;color:var(--muted);font-size:.92rem}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.about-panel{background:linear-gradient(145deg,#0a315c,#174e7c);color:white;padding:35px;border-radius:14px}.about-panel h3{font:700 1.7rem Georgia,serif;margin:0 0 12px}.about-panel p{color:#e0eaf5}.statrow{display:flex;gap:24px;flex-wrap:wrap;margin-top:25px}.stat strong{display:block;color:#f0c96f;font:700 1.6rem Georgia,serif}.stat span{font-size:.8rem;color:#e0eaf5}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.step{padding:20px;background:#fff;border:1px solid var(--line);border-radius:10px}.step b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#f5ead1;color:#795716;margin-bottom:12px}.step h3{font-size:1rem;color:var(--navy);margin:0 0 6px}.step p{font-size:.87rem;color:var(--muted);margin:0}
+.policy-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}.policy{padding:15px 17px;border:1px solid var(--line);border-radius:8px;background:#fff}.policy strong{color:var(--navy)}.policy span{display:block;color:var(--muted);font-size:.87rem}
+.cta{background:linear-gradient(110deg,#092b52,#154c7b);color:white;text-align:center;padding:55px 20px}.cta h2{font:700 2rem Georgia,serif;margin:0 0 8px}.cta p{color:#dbe7f5;margin:0 auto 22px;max-width:650px}
+footer{background:#061f3e;color:#dbe5f0;padding:42px 0 20px}.footergrid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:35px}.footerbrand{font:700 1.5rem Georgia,serif;color:white}.footergrid h4{color:#f0c96f;margin:0 0 12px}.footergrid a{display:block;color:#dbe5f0;font-size:.9rem;margin:6px 0}.footergrid p{font-size:.9rem;color:#c1cede}.copyright{border-top:1px solid #ffffff25;margin-top:30px;padding-top:17px;font-size:.82rem;color:#b8c7d8;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.notice{background:#fff7e6;border:1px solid #efd69e;border-radius:8px;padding:13px 16px;color:#644d1c;font-size:.88rem;margin-top:22px}
+@media(max-width:850px){nav{display:none;position:absolute;left:0;right:0;top:86px;background:#fff;padding:18px 4%;box-shadow:0 12px 18px #0001;flex-direction:column;align-items:flex-start;gap:14px}nav.open{display:flex}.menu{display:block}.hero-inner{grid-template-columns:1fr;padding:62px 0}.hero-art{min-height:240px}.globe{width:220px}.cards,.feature-grid{grid-template-columns:1fr 1fr}.about-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.brandname{font-size:1.3rem}.brandmark{width:48px;height:48px}.brandtag{font-size:.58rem}.topbar .container{justify-content:center}.cards,.feature-grid,.steps,.policy-list,.footergrid{grid-template-columns:1fr}.hero-inner{padding:50px 0}.hero p{font-size:1rem}section{padding:52px 0}.btn-outline{margin:10px 0 0}.copyright{display:block}.copyright span{display:block;margin:5px 0}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="container"><span>Independent Academic &amp; Scientific Publisher</span><span>India · Open Scholarly Communication</span></div></div>
+<header><div class="container navwrap">
+<a class="brand" href="#home" aria-label="RAW Publications home"><span class="brandmark">𝕽</span><span><span class="brandname">RAW Publications</span><br><span class="brandtag">Research · Innovate · Publish</span></span></a>
+<button class="menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
+<nav id="nav"><a href="#home">Home</a><a href="#journals">Our Journals</a><a href="#about">About Us</a><a href="#authors">For Authors</a><a href="#reviewers">For Reviewers</a><a href="#ethics">Ethics &amp; Policies</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="container hero-inner">
+<div><div class="eyebrow">International Academic &amp; Scientific Publisher</div><h1>Research Today.<br><span style="color:#f0c96f">A Better Tomorrow.</span></h1><p>RAW Publications aims to provide an accessible and ethical platform for researchers, academicians and scholars to share meaningful work across academic disciplines.</p><a class="btn" href="#journals">Explore our journals →</a><a class="btn btn-outline" href="#authors">Publish with us</a></div>
+<div class="hero-art" aria-hidden="true"><div class="globe">◎</div><div class="book"></div></div>
+</div></section>
+<section id="journals"><div class="container"><div class="section-head"><div class="eyebrow">Our publishing programme</div><h2>Explore Our Journals</h2><p>Three proposed journals with distinct subject scopes, editorial teams and peer-review workflows.</p></div>
+<div class="cards">
+<article class="card"><div class="card-top"></div><div class="card-body"><div class="journal-code">JCER</div><h3>Journal of Computing and Engineering Research</h3><p>Research in computing, information technology, engineering and emerging technologies.</p><div class="tags">Artificial Intelligence · Data Science · Software Engineering · Cybersecurity · Engineering</div><a class="textlink" href="#authors">Journal information &amp; submissions →</a></div></article>
+<article class="card"><div class="card-top"></div><div class="card-body"><div class="journal-code">JLHS</div><h3>Journal of Life and Health Sciences</h3><p>Interdisciplinary scholarship across biological, biomedical, pharmaceutical and health sciences.</p><div class="tags">Biotechnology · Bioinformatics · Biomedical Science · Public Health · Life Sciences</div><a class="textlink" href="#authors">Journal information &amp; submissions →</a></div></article>
+<article class="card"><div class="card-top"></div><div class="card-body"><div class="journal-code">JSSEH</div><h3>Journal of Social Sciences, Education and Humanities</h3><p>Scholarly work addressing society, education, culture, language and human experience.</p><div class="tags">Education · Economics · Humanities · Linguistics · Sociology · Management</div><a class="textlink" href="#authors">Journal information &amp; submissions →</a></div></section>
+<section class="soft" id="about"><div class="container about-grid">
+<div><div class="eyebrow">About the publisher</div><h2 style="font:700 2.3rem Georgia,serif;color:var(--navy);margin:8px 0 15px">Advancing knowledge through responsible publishing</h2><p>RAW Publications is an independent academic publishing initiative being developed to support scholarly communication across multiple disciplines. Its publishing programme is intended to feature original research, review articles and interdisciplinary scholarship.</p><p>We aim to build transparent editorial processes, independent peer review, responsible research practices and accessible scholarly content.</p><a class="btn" href="#ethics">Read our policies</a></div>
+<div class="about-panel"><h3>Our commitment</h3><p>Academic quality, editorial independence and research integrity should guide every stage of scholarly publishing.</p><div class="statrow"><div class="stat"><strong>Open</strong><span>Access ambition</span></div><div class="stat"><strong>Ethical</strong><span>Editorial practice</span></div><div class="stat"><strong>Global</strong><span>Research community</span></div></div></div>
+</div></section>
+<section><div class="container"><div class="section-head"><div class="eyebrow">Our principles</div><h2>Publishing with Purpose</h2><p>Our planned operating principles place integrity and transparency at the centre of scholarly communication.</p></div>
+<div class="feature-grid"><div class="feature"><h3>Independent Peer Review</h3><p>Editorial decisions based on scholarly merit and independent expert assessment.</p></div><div class="feature"><h3>Research Integrity</h3><p>Clear expectations for authorship, originality, ethics and responsible reporting.</p></div><div class="feature"><h3>Open Scholarship</h3><p>A commitment to making research more accessible, discoverable and reusable.</p></div></div></div></section>
+<section class="soft" id="authors"><div class="container"><div class="section-head"><div class="eyebrow">For contributors</div><h2>Information for Authors</h2><p>Prepare your manuscript carefully and consult the relevant journal's scope and instructions before submission.</p></div>
+<div class="steps"><div class="step"><b>01</b><h3>Select a journal</h3><p>Check the journal's aims, scope and article categories.</p></div><div class="step"><b>02</b><h3>Prepare your paper</h3><p>Follow the manuscript format, reference style and ethical declarations.</p></div><div class="step"><b>03</b><h3>Editorial assessment</h3><p>Submissions will undergo scope, completeness and ethics checks.</p></div><div class="step"><b>04</b><h3>Peer review</h3><p>Suitable manuscripts will be sent for independent expert review.</p></div></div>
+<div class="notice">The online submission portal is not yet connected. Until OJS is configured and the relevant journal is formally launched, please do not send manuscripts to an unverified address.</div>
+</div></section>
+<section id="reviewers"><div class="container"><div class="section-head"><div class="eyebrow">For reviewers</div><h2>Support Rigorous Scholarship</h2><p>Reviewers help editors assess the validity, originality, clarity and contribution of submitted research.</p></div>
+<div class="feature-grid"><div class="feature"><h3>Expertise</h3><p>Review only manuscripts within your subject knowledge and declare any limitations.</p></div><div class="feature"><h3>Confidentiality</h3><p>Treat manuscripts and review materials as confidential and do not share them without permission.</p></div><div class="feature"><h3>Constructive feedback</h3><p>Provide objective, respectful and evidence-based comments to support editorial decisions.</p></div></div></div></section>
+<section class="soft" id="ethics"><div class="container"><div class="section-head"><div class="eyebrow">Responsible publishing</div><h2>Ethics &amp; Editorial Policies</h2><p>Policies will be implemented consistently across the publisher's journals and adapted to each discipline.</p></div>
+<div class="policy-list">
+<div class="policy"><strong>Peer review</strong><span>Independent review, normally by at least two reviewers for suitable research manuscripts.</span></div>
+<div class="policy"><strong>Plagiarism and originality</strong><span>Prohibition of plagiarism, duplicate publication, fabricated data and falsified results.</span></div>
+<div class="policy"><strong>Authorship</strong><span>Accurate author contributions, approval by all authors and transparent authorship changes.</span></div>
+<div class="policy"><strong>Conflicts of interest</strong><span>Disclosure and appropriate management of financial and non-financial conflicts.</span></div>
+<div class="policy"><strong>Research ethics</strong><span>Required approvals and consent for research involving people, animals or sensitive data.</span></div>
+<div class="policy"><strong>AI-assisted tools</strong><span>Disclosure where required; authors remain responsible for all submitted content.</span></div>
+<div class="policy"><strong>Corrections and retractions</strong><span>Documented procedures to correct the scholarly record when warranted.</span></div>
+<div class="policy"><strong>Open access and copyright</strong><span>Licensing and copyright terms will be clearly stated for each journal and article.</span></div>
+</div>
+<p style="color:var(--muted);font-size:.88rem;margin-top:18px">These are policy summaries. Full operational policies, licensing terms, preservation arrangements and complaint procedures must be finalized before submissions open.</p>
+</div></section>
+<section class="cta"><h2>Be Part of the Research Community</h2><p>RAW Publications aims to connect researchers and readers through responsible, accessible scholarly communication.</p><a class="btn" href="#contact">Contact the Publisher</a></section>
+<section id="contact"><div class="container"><div class="section-head"><div class="eyebrow">Get in touch</div><h2>Contact RAW Publications</h2><p>Publisher contact details will be added after the official email and postal address are established.</p></div>
+<div class="about-grid"><div><h3 style="color:var(--navy)">Publisher information</h3><p><strong>Publisher:</strong> RAW Publications</p><p><strong>Location:</strong> India</p><p><strong>Email:</strong> @gmail.com</p><p><strong>Website:</strong> .com</p></div><div class="about-panel"><h3>Stay connected</h3><p>For editorial, reviewer and publishing enquiries, use the official contact details once published here.</p><p style="font-size:.88rem">Please do not submit confidential manuscripts until a verified journal submission portal is available.</p></div></div>
+</div></section>
+</main>
+<footer><div class="container"><div class="footergrid">
+<div><div class="footerbrand">RAW Publications</div><p>International Academic &amp; Scientific Publisher<br>Research · Innovate · Publish</p><p>Developing an ethical and accessible platform for scholarly communication.</p></div>
+<div><h4>Explore</h4><a href="#journals">Our Journals</a><a href="#about">About Us</a><a href="#authors">For Authors</a><a href="#reviewers">For Reviewers</a></div>
+<div><h4>Policies</h4><a href="#ethics">Publication Ethics</a><a href="#ethics">Open Access</a><a href="#ethics">Copyright &amp; Licensing</a><a href="#contact">Contact</a></div>
+</div><div class="copyright"><span>© <span id="year"></span> RAW Publications. All rights reserved.</span><span>Independent publishing initiative · India</span></div></div></footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+const menu=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+menu.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+</script>
+</body></html>
